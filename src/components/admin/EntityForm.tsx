@@ -54,7 +54,7 @@ export default function EntityForm({
               <div className="flex flex-col gap-gutter-sm">
                 {typeof v === "string" && v && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={v} alt="Gambar saat ini" className="w-full max-w-xs aspect-video object-cover rounded-md border border-outline-variant" />
+                  <img src={v} alt="Current image" className="w-full max-w-xs aspect-video object-cover rounded-md border border-outline-variant" />
                 )}
                 <input name={f.name} type="url" defaultValue={String(v)} placeholder="https://…" className="field" />
                 <input name={`file__${f.name}`} type="file" accept="image/*" className="font-body text-body-md text-on-surface-variant file:mr-3 file:rounded-full file:border-0 file:bg-secondary-container file:px-4 file:py-1.5 file:text-on-secondary-container" />
@@ -72,11 +72,11 @@ export default function EntityForm({
 
       <div className="flex items-center gap-gutter-md">
         <button type="submit" disabled={pending} className="btn-primary disabled:opacity-60">
-          <span className="font-body text-label-lg">{pending ? "Menyimpan…" : "Simpan"}</span>
+          <span className="font-body text-label-lg">{pending ? "Saving…" : "Save"}</span>
         </button>
         {cancelHref && (
           <Link href={cancelHref} className="btn-secondary">
-            <span className="font-body text-label-lg">Batal</span>
+            <span className="font-body text-label-lg">Cancel</span>
           </Link>
         )}
       </div>

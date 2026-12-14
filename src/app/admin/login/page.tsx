@@ -6,7 +6,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm p-gutter-xl card flex flex-col gap-gutter-lg">
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md text-cyan-accent">ADMIN</span>
-          <h1 className="font-headline text-headline-md text-on-surface">Masuk</h1>
+          <h1 className="font-headline text-headline-md text-on-surface">Sign in</h1>
         </div>
         <LoginForm />
       </div>

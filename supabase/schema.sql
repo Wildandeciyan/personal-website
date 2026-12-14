@@ -85,7 +85,7 @@ create table if not exists public.site_settings (
   name text not null default 'Wildan de ciyan',
   role text not null default 'Software Developer, AI/ML Enthusiast & Data Analyst',
   location text not null default 'Bandung, Indonesia',
-  availability text not null default 'Terbuka untuk Full-Time & Freelance',
+  availability text not null default 'Open to Full-Time & Freelance',
   intro text not null default '',
   email text not null default 'wildandeciyan@gmail.com',
   linkedin text not null default 'https://www.linkedin.com/in/wildandeciyan',

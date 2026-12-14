@@ -11,11 +11,11 @@ export async function login(_prev: { error?: string } | undefined, formData: For
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase();
-  if (adminEmail && email.toLowerCase() !== adminEmail) return { error: "Email atau password salah." };
+  if (adminEmail && email.toLowerCase() !== adminEmail) return { error: "Incorrect email or password." };
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: "Email atau password salah." };
+  if (error) return { error: "Incorrect email or password." };
   redirect("/admin");
 }
 
@@ -50,7 +50,7 @@ async function buildRow(
         break;
       default: {
         const v = String(raw ?? "").trim();
-        if (f.required && v === "") return { error: `${f.label} wajib diisi.` };
+        if (f.required && v === "") return { error: `${f.label} is required.` };
         row[f.name] = v === "" && !f.required ? (f.type === "image" || f.name === "place" ? null : "") : v;
       }
     }
@@ -58,12 +58,12 @@ async function buildRow(
     if (f.type === "image") {
       const file = formData.get(`file__${f.name}`);
       if (file instanceof File && file.size > 0) {
-        if (!file.type.startsWith("image/")) return { error: "File harus berupa gambar." };
-        if (file.size > MAX_IMAGE) return { error: "Ukuran gambar maksimal 4 MB." };
+        if (!file.type.startsWith("image/")) return { error: "The file must be an image." };
+        if (file.size > MAX_IMAGE) return { error: "Image size must be 4 MB or less." };
         const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
         const path = `${randomUUID()}.${ext}`;
         const { error: upErr } = await supabase.storage.from("project-images").upload(path, file, { contentType: file.type });
-        if (upErr) return { error: `Gagal mengunggah gambar: ${upErr.message}` };
+        if (upErr) return { error: `Image upload failed: ${upErr.message}` };
         row[f.name] = supabase.storage.from("project-images").getPublicUrl(path).data.publicUrl;
       }
     }
@@ -73,7 +73,7 @@ async function buildRow(
 
 export async function save(table: string, id: string, _prev: FormState, formData: FormData): Promise<FormState> {
   const cfg = adminTables[table];
-  if (!cfg) return { error: "Tabel tidak dikenal." };
+  if (!cfg) return { error: "Unknown table." };
   const { supabase } = await requireAdmin();
 
   const built = await buildRow(cfg, formData, supabase);
@@ -101,7 +101,7 @@ export async function saveSettings(_prev: FormState, formData: FormData): Promis
   if (error) return { error: error.message };
 
   revalidatePath("/");
-  return { ok: "Tersimpan. Perubahan sudah tampil di website." };
+  return { ok: "Saved. The changes are now live on the website." };
 }
 
 export async function remove(table: string, id: string) {

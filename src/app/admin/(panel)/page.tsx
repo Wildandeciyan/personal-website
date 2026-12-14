@@ -14,7 +14,7 @@ export default async function AdminHome() {
 
   return (
     <div className="flex flex-col gap-gutter-xl">
-      <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Ringkasan</h1>
+      <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Overview</h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg max-w-3xl">
         {Object.values(adminTables).map((t) => (
           <Link key={t.table} href={`/admin/${t.table}`} className="p-gutter-lg card hover:border-cyan-accent transition-colors flex items-center gap-gutter-md">
@@ -23,7 +23,7 @@ export default async function AdminHome() {
             </span>
             <div className="flex flex-col">
               <span className="font-headline text-title-lg text-on-surface">{t.label}</span>
-              <span className="font-label text-label-md text-outline">{byTable[t.table]} data</span>
+              <span className="font-label text-label-md text-outline">{byTable[t.table]} items</span>
             </div>
           </Link>
         ))}

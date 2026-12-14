@@ -16,7 +16,7 @@ export default function LoginForm() {
       </label>
       {state?.error && <p role="alert" className="font-body text-body-md text-error">{state.error}</p>}
       <button type="submit" disabled={pending} className="btn-primary disabled:opacity-60">
-        <span className="font-body text-label-lg">{pending ? "Memeriksa…" : "Masuk"}</span>
+        <span className="font-body text-label-lg">{pending ? "Signing in…" : "Sign in"}</span>
       </button>
     </form>
   );
