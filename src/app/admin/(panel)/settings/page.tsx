@@ -8,16 +8,16 @@ export default async function SettingsPage() {
   const { supabase } = await requireAdmin();
   const { data, error } = await supabase.from("site_settings").select("*").eq("id", 1).maybeSingle();
 
-  // Prefill with saved values; empty ones fall back to the defaults.
+  // Isi form dengan nilai tersimpan; yang kosong memakai nilai bawaan agar tidak membingungkan.
   const values: Record<string, unknown> = { ...defaultSettings };
   if (data) for (const [k, v] of Object.entries(data)) if (v !== null && v !== "") values[k] = v;
 
   return (
     <div className="flex flex-col gap-gutter-xl">
-      <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Site Settings</h1>
+      <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Pengaturan Situs</h1>
       {error ? (
         <p role="alert" className="font-body text-body-md text-error max-w-2xl">
-          The settings table is not ready ({error.message}). Re-run <code>supabase/schema.sql</code> in the Supabase SQL Editor, then reload this page.
+          Tabel pengaturan belum siap ({error.message}). Jalankan ulang isi <code>supabase/schema.sql</code> di Supabase SQL Editor, lalu muat ulang halaman ini.
         </p>
       ) : (
         <EntityForm cfg={settingsConfig} values={values} formAction={saveSettings} />

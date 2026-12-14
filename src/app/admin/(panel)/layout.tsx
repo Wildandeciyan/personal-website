@@ -12,9 +12,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <span className="font-headline text-title-md text-on-surface">wildan.dev</span>
           <span className="font-label text-label-sm text-outline truncate">{user.email}</span>
         </div>
-        <nav className="flex md:flex-col gap-gutter-xs overflow-x-auto flex-1" aria-label="Admin menu">
+        <nav className="flex md:flex-col gap-gutter-xs overflow-x-auto flex-1" aria-label="Menu admin">
           <Link href="/admin" className="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg whitespace-nowrap">
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>Overview
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>Ringkasan
           </Link>
           {Object.values(adminTables).map((t) => (
             <Link key={t.table} href={`/admin/${t.table}`} className="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg whitespace-nowrap">
@@ -24,14 +24,14 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         </nav>
         <div className="flex md:flex-col gap-gutter-xs">
           <Link href="/admin/settings" className="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg whitespace-nowrap">
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>Site Settings
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>Pengaturan Situs
           </Link>
           <a href="/" target="_blank" className="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container font-body text-label-lg whitespace-nowrap">
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>View site
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>Lihat situs
           </a>
           <form action={logout}>
             <button type="submit" className="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container font-body text-label-lg whitespace-nowrap cursor-pointer">
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>Sign out
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>Keluar
             </button>
           </form>
         </div>

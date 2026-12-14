@@ -19,13 +19,13 @@ export default async function ListPage({ params }: { params: Promise<{ table: st
         <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">{cfg.label}</h1>
         <Link href={`/admin/${cfg.table}/new`} className="btn-primary !px-gutter-lg">
           <span className="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
-          <span className="font-body text-label-lg">Add</span>
+          <span className="font-body text-label-lg">Tambah</span>
         </Link>
       </div>
 
-      {error && <p role="alert" className="font-body text-body-md text-error">Failed to load: {error.message}</p>}
+      {error && <p role="alert" className="font-body text-body-md text-error">Gagal memuat: {error.message}</p>}
       {!error && rows.length === 0 && (
-        <p className="font-body text-body-md text-on-surface-variant">Nothing here yet. Click Add to create your first {cfg.singular}.</p>
+        <p className="font-body text-body-md text-on-surface-variant">Belum ada data. Klik Tambah untuk membuat {cfg.singular} pertama.</p>
       )}
 
       <ul className="flex flex-col gap-gutter-md">
@@ -36,10 +36,10 @@ export default async function ListPage({ params }: { params: Promise<{ table: st
               {cfg.subField && <span className="font-label text-label-sm text-outline truncate">{String(r[cfg.subField] ?? "")}</span>}
             </Link>
             {r.published === false && (
-              <span className="px-gutter-sm py-gutter-xs rounded-full border border-outline-variant font-label text-label-sm text-outline">Draft</span>
+              <span className="px-gutter-sm py-gutter-xs rounded-full border border-outline-variant font-label text-label-sm text-outline">Draf</span>
             )}
             <span className="font-label text-label-sm text-outline tabular-nums">#{String(r.sort_order)}</span>
-            <Link href={`/admin/${cfg.table}/${r.id}`} aria-label={`Edit ${String(r[cfg.titleField])}`} className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-outline-variant text-primary hover:border-cyan-accent">
+            <Link href={`/admin/${cfg.table}/${r.id}`} aria-label={`Ubah ${String(r[cfg.titleField])}`} className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-outline-variant text-primary hover:border-cyan-accent">
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
             </Link>
             <DeleteButton table={cfg.table} id={String(r.id)} name={String(r[cfg.titleField])} />

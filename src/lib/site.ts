@@ -4,9 +4,9 @@ export const site = {
   brand: "wildan.dev",
   role: "Software Developer, AI/ML Enthusiast & Data Analyst",
   location: "Bandung, Indonesia",
-  availability: "Open to Full-Time & Freelance",
+  availability: "Terbuka untuk Full-Time & Freelance",
   intro:
-    "Informatics Engineering graduate from UNIKOM and BNSP Certified Data Analyst. I build modular Next.js web apps, data automation systems, and machine learning models that solve real-world problems.",
+    "Software Developer dan BNSP Certified Data Analyst. Merancang aplikasi web Next.js yang modular, sistem otomasi data, serta model Machine Learning untuk menyelesaikan masalah nyata.",
   email: "wildandeciyan@gmail.com",
   linkedin: "https://www.linkedin.com/in/wildandeciyan",
 };
