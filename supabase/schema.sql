@@ -78,3 +78,25 @@ drop policy if exists "images admin write" on storage.objects;
 create policy "images public read" on storage.objects for select using (bucket_id = 'project-images');
 create policy "images admin write" on storage.objects for all to authenticated
   using (bucket_id = 'project-images') with check (bucket_id = 'project-images');
+
+-- Pengaturan situs (satu baris saja): foto profil, teks hero, dan kontak.
+create table if not exists public.site_settings (
+  id int primary key default 1 check (id = 1),
+  name text not null default 'Wildan de ciyan',
+  role text not null default 'Software Developer, AI/ML Enthusiast & Data Analyst',
+  location text not null default 'Bandung, Indonesia',
+  availability text not null default 'Terbuka untuk Full-Time & Freelance',
+  intro text not null default '',
+  email text not null default 'wildandeciyan@gmail.com',
+  linkedin text not null default 'https://www.linkedin.com/in/wildandeciyan',
+  profile_image_url text,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.site_settings enable row level security;
+drop policy if exists "public read" on public.site_settings;
+drop policy if exists "admin write" on public.site_settings;
+create policy "public read" on public.site_settings for select using (true);
+create policy "admin write" on public.site_settings for all to authenticated using (true) with check (true);
+
+insert into public.site_settings (id) values (1) on conflict (id) do nothing;

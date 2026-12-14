@@ -51,7 +51,19 @@ export interface SkillGroup {
   sort_order: number;
 }
 
+export interface SiteSettings {
+  name: string;
+  role: string;
+  location: string;
+  availability: string;
+  intro: string;
+  email: string;
+  linkedin: string;
+  profile_image_url: string | null;
+}
+
 export interface PortfolioData {
+  settings: SiteSettings;
   projects: Project[];
   experiences: Experience[];
   certifications: Certification[];

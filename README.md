@@ -1,7 +1,7 @@
 # personal-website
 
 Portofolio Wildan de ciyan — Next.js (App Router) + Tailwind + Supabase, di-deploy ke Vercel.
-Konten (proyek, pengalaman, sertifikasi, keahlian) dikelola lewat panel admin di `/admin`.
+Konten (proyek, pengalaman, sertifikasi, keahlian) dan pengaturan situs (foto profil, teks hero, email, LinkedIn) dikelola lewat panel admin di `/admin`.
 
 ## Setup
 
@@ -31,5 +31,5 @@ Tanpa env Supabase, halaman publik tetap tampil memakai data cadangan di `src/da
 - `src/app/page.tsx` — halaman publik (membaca Supabase, revalidasi 60 detik + saat admin menyimpan)
 - `src/app/admin` — login, ringkasan, CRUD (dikonfigurasi di `src/lib/admin-config.ts`)
 - `src/middleware.ts` — melindungi `/admin`
-- `src/lib/site.ts` — teks statis (nama, email, LinkedIn, intro)
+- `src/lib/site.ts` — nilai bawaan teks hero/kontak (diubah lewat Admin → Pengaturan Situs)
 - `supabase/schema.sql` — skema + kebijakan keamanan

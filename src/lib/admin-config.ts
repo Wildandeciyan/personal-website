@@ -102,3 +102,22 @@ export const adminTables: Record<string, TableConfig> = {
     ],
   },
 };
+
+/** Pengaturan situs: satu data tunggal (bukan daftar). */
+export const settingsConfig: TableConfig = {
+  table: "site_settings",
+  label: "Pengaturan Situs",
+  singular: "pengaturan situs",
+  icon: "tune",
+  titleField: "name",
+  fields: [
+    { name: "profile_image_url", label: "Foto profil", type: "image", help: "Unggah foto (rasio kotak 1:1 paling pas, maks 4 MB). Kosongkan untuk memakai foto bawaan." },
+    { name: "name", label: "Nama", type: "text", required: true },
+    { name: "role", label: "Headline / peran", type: "text", required: true },
+    { name: "intro", label: "Perkenalan singkat", type: "textarea", required: true },
+    { name: "availability", label: "Status ketersediaan", type: "text", help: "Contoh: Terbuka untuk Full-Time & Freelance" },
+    { name: "location", label: "Lokasi", type: "text" },
+    { name: "email", label: "Email kontak", type: "text", required: true },
+    { name: "linkedin", label: "Link LinkedIn", type: "text" },
+  ],
+};

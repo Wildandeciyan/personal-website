@@ -1,4 +1,4 @@
-// Konten statis (tidak perlu diubah lewat admin).
+// Nilai bawaan; teks hero, kontak, dan foto profil bisa diubah di /admin/settings.
 export const site = {
   name: "Wildan de ciyan",
   brand: "wildan.dev",

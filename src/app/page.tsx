@@ -12,7 +12,7 @@ import { getPortfolioData } from "@/lib/data";
 export const revalidate = 60;
 
 export default async function Home() {
-  const { projects, experiences, certifications, skillGroups } = await getPortfolioData();
+  const { settings, projects, experiences, certifications, skillGroups } = await getPortfolioData();
   const institutions = new Set(experiences.filter((e) => e.kind === "work").map((e) => e.organization)).size;
 
   return (
@@ -20,6 +20,7 @@ export default async function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero
+          settings={settings}
           stats={[
             { value: projects.length, label: "Proyek Inti", tone: "text-cyan-accent" },
             { value: certifications.length, label: "Sertifikasi", tone: "text-primary" },
@@ -30,9 +31,9 @@ export default async function Home() {
         <ExperienceSection items={experiences} />
         <Certifications items={certifications} />
         <Skills groups={skillGroups} />
-        <Contact />
+        <Contact settings={settings} />
       </main>
-      <Footer />
+      <Footer settings={settings} />
     </div>
   );
 }

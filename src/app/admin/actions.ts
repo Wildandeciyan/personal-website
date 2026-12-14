@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { adminTables } from "@/lib/admin-config";
+import { adminTables, settingsConfig, type TableConfig } from "@/lib/admin-config";
 import { requireAdmin } from "@/lib/admin-auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -27,11 +27,14 @@ export async function logout() {
 
 const MAX_IMAGE = 4 * 1024 * 1024;
 
-export async function save(table: string, id: string, _prev: { error?: string } | undefined, formData: FormData) {
-  const cfg = adminTables[table];
-  if (!cfg) return { error: "Tabel tidak dikenal." };
-  const { supabase } = await requireAdmin();
+type FormState = { error?: string; ok?: string } | undefined;
 
+/** Membaca form sesuai konfigurasi, mengunggah gambar bila ada, lalu mengembalikan baris siap simpan. */
+async function buildRow(
+  cfg: TableConfig,
+  formData: FormData,
+  supabase: Awaited<ReturnType<typeof requireAdmin>>["supabase"],
+): Promise<{ row: Record<string, unknown> } | { error: string }> {
   const row: Record<string, unknown> = {};
   for (const f of cfg.fields) {
     const raw = formData.get(f.name);
@@ -47,33 +50,58 @@ export async function save(table: string, id: string, _prev: { error?: string } 
         break;
       default: {
         const v = String(raw ?? "").trim();
-        row[f.name] = v === "" && !f.required ? (f.type === "image" || f.name === "place" ? null : "") : v;
         if (f.required && v === "") return { error: `${f.label} wajib diisi.` };
+        row[f.name] = v === "" && !f.required ? (f.type === "image" || f.name === "place" ? null : "") : v;
+      }
+    }
+
+    if (f.type === "image") {
+      const file = formData.get(`file__${f.name}`);
+      if (file instanceof File && file.size > 0) {
+        if (!file.type.startsWith("image/")) return { error: "File harus berupa gambar." };
+        if (file.size > MAX_IMAGE) return { error: "Ukuran gambar maksimal 4 MB." };
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const path = `${randomUUID()}.${ext}`;
+        const { error: upErr } = await supabase.storage.from("project-images").upload(path, file, { contentType: file.type });
+        if (upErr) return { error: `Gagal mengunggah gambar: ${upErr.message}` };
+        row[f.name] = supabase.storage.from("project-images").getPublicUrl(path).data.publicUrl;
       }
     }
   }
+  return { row };
+}
 
-  // Unggah gambar (jika ada) dan pakai URL publiknya.
-  const file = formData.get("image_file");
-  if (cfg.table === "projects" && file instanceof File && file.size > 0) {
-    if (!file.type.startsWith("image/")) return { error: "File harus berupa gambar." };
-    if (file.size > MAX_IMAGE) return { error: "Ukuran gambar maksimal 4 MB." };
-    const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
-    const path = `${randomUUID()}.${ext}`;
-    const { error: upErr } = await supabase.storage.from("project-images").upload(path, file, { contentType: file.type });
-    if (upErr) return { error: `Gagal mengunggah gambar: ${upErr.message}` };
-    row.image_url = supabase.storage.from("project-images").getPublicUrl(path).data.publicUrl;
-  }
+export async function save(table: string, id: string, _prev: FormState, formData: FormData): Promise<FormState> {
+  const cfg = adminTables[table];
+  if (!cfg) return { error: "Tabel tidak dikenal." };
+  const { supabase } = await requireAdmin();
+
+  const built = await buildRow(cfg, formData, supabase);
+  if ("error" in built) return built;
 
   const { error } =
     id === "new"
-      ? await supabase.from(cfg.table).insert(row)
-      : await supabase.from(cfg.table).update(row).eq("id", id);
+      ? await supabase.from(cfg.table).insert(built.row)
+      : await supabase.from(cfg.table).update(built.row).eq("id", id);
   if (error) return { error: error.message };
 
   revalidatePath("/");
   revalidatePath(`/admin/${table}`);
   redirect(`/admin/${table}`);
+}
+
+export async function saveSettings(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { supabase } = await requireAdmin();
+  const built = await buildRow(settingsConfig, formData, supabase);
+  if ("error" in built) return built;
+
+  const { error } = await supabase
+    .from("site_settings")
+    .upsert({ id: 1, ...built.row, updated_at: new Date().toISOString() });
+  if (error) return { error: error.message };
+
+  revalidatePath("/");
+  return { ok: "Tersimpan. Perubahan sudah tampil di website." };
 }
 
 export async function remove(table: string, id: string) {

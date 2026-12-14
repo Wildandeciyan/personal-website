@@ -1,11 +1,22 @@
 "use client";
 import Link from "next/link";
 import { useActionState } from "react";
-import { save } from "@/app/admin/actions";
 import type { TableConfig } from "@/lib/admin-config";
 
-export default function EntityForm({ cfg, id, values }: { cfg: TableConfig; id: string; values: Record<string, unknown> }) {
-  const [state, action, pending] = useActionState(save.bind(null, cfg.table, id), undefined);
+type FormState = { error?: string; ok?: string } | undefined;
+
+export default function EntityForm({
+  cfg,
+  values,
+  formAction,
+  cancelHref,
+}: {
+  cfg: TableConfig;
+  values: Record<string, unknown>;
+  formAction: (prev: FormState, formData: FormData) => Promise<FormState>;
+  cancelHref?: string;
+}) {
+  const [state, action, pending] = useActionState(formAction, undefined);
 
   return (
     <form action={action} encType="multipart/form-data" className="flex flex-col gap-gutter-lg max-w-2xl">
@@ -46,7 +57,7 @@ export default function EntityForm({ cfg, id, values }: { cfg: TableConfig; id: 
                   <img src={v} alt="Gambar saat ini" className="w-full max-w-xs aspect-video object-cover rounded-md border border-outline-variant" />
                 )}
                 <input name={f.name} type="url" defaultValue={String(v)} placeholder="https://…" className="field" />
-                <input name="image_file" type="file" accept="image/*" className="font-body text-body-md text-on-surface-variant file:mr-3 file:rounded-full file:border-0 file:bg-secondary-container file:px-4 file:py-1.5 file:text-on-secondary-container" />
+                <input name={`file__${f.name}`} type="file" accept="image/*" className="font-body text-body-md text-on-surface-variant file:mr-3 file:rounded-full file:border-0 file:bg-secondary-container file:px-4 file:py-1.5 file:text-on-secondary-container" />
               </div>
             ) : (
               <input name={f.name} type={f.type === "number" ? "number" : "text"} defaultValue={String(v)} required={f.required} className="field" />
@@ -57,14 +68,17 @@ export default function EntityForm({ cfg, id, values }: { cfg: TableConfig; id: 
       })}
 
       {state?.error && <p role="alert" className="font-body text-body-md text-error">{state.error}</p>}
+      {state?.ok && <p role="status" className="font-body text-body-md text-success">{state.ok}</p>}
 
       <div className="flex items-center gap-gutter-md">
         <button type="submit" disabled={pending} className="btn-primary disabled:opacity-60">
           <span className="font-body text-label-lg">{pending ? "Menyimpan…" : "Simpan"}</span>
         </button>
-        <Link href={`/admin/${cfg.table}`} className="btn-secondary">
-          <span className="font-body text-label-lg">Batal</span>
-        </Link>
+        {cancelHref && (
+          <Link href={cancelHref} className="btn-secondary">
+            <span className="font-body text-label-lg">Batal</span>
+          </Link>
+        )}
       </div>
     </form>
   );
