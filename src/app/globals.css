@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  background: #11131b;
+  color: #e1e2ed;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(12px, -14px) scale(1.04); }
+}
+.animate-enter { animation: fadeSlideUp 300ms cubic-bezier(0.2, 0, 0, 1) both; }
+.animate-orb { animation: floatOrb 8s ease-in-out infinite; }
+.delay-1 { animation-delay: 60ms; }
+.delay-2 { animation-delay: 120ms; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter, .animate-orb { animation: none !important; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-gradient-to-r from-secondary-container via-indigo-deep to-primary-container text-on-primary-container border border-primary/30 hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-cyan-accent hover:text-primary transition-colors duration-state-change ease-state-change cursor-pointer;
+  }
+  .card {
+    @apply rounded-lg bg-gradient-to-br from-surface-container to-surface-container-low border border-outline-variant;
+  }
+  .icon-box {
+    @apply rounded-md bg-gradient-to-br from-primary-container/25 to-cyan-accent/15 border border-primary/30 inline-flex items-center justify-center;
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-cyan-accent;
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "projects": [
+    {
+      "slug": "yusro",
+      "category": "web",
+      "category_label": "WEB DEV · BRIN RI",
+      "title": "Yusro — Platform Belajar Al-Qur'an Interaktif",
+      "summary": "Arsitektur front-end modular menggunakan Next.js dan Tailwind CSS dengan fitur kuis audio real-time, visualisasi progres belajar, serta autentikasi NextAuth.js.",
+      "detail": "Dikembangkan saat magang di BRIN RI. Menghadirkan modul pembelajaran terstruktur, kuis interaktif berbasis audio untuk evaluasi real-time, dashboard progres belajar dinamis, dan sistem autentikasi NextAuth.js.",
+      "stack_short": "Next.js · Tailwind · NextAuth",
+      "stack_full": "Next.js · React.js · Tailwind CSS · NextAuth.js",
+      "image_url": "https://lh3.googleusercontent.com/aida/ALJJyrC4PfgqlLXMIZkjsQwiwhUX9yplWMav3e21q0HhoUlUtlNRuj72ivgKsuKqvN2zE2_tIyQqw8KXx_bzoTm0BYBHbQvsmcHovvfU6gpYOI6VSZXTmQM79-aiPTz1uzF2e5km82K61V6zJ5DzxKRd537rV7zlnGxGEcWfZHb8LKCjvzu0mgMusS1jGHgb8XcuKw4ijevoLTV6LkTYvnyGdnQ2dDR-s8e8OSPJE46QD8RP-uz-dqs",
+      "sort_order": 1,
+      "published": true
+    },
+    {
+      "slug": "bpn",
+      "category": "data",
+      "category_label": "DATA & OTOMASI · ATR/BPN",
+      "title": "Dashboard Kinerja & Digitalisasi Bidang Tanah",
+      "summary": "Dashboard pemantauan kinerja peserta magang dan pengembangan alur otomasi digitalisasi bidang tanah untuk efisiensi operasional survei dan pemetaan.",
+      "detail": "Dibangun untuk Kementerian ATR/BPN Kab. Kuningan guna memantau metrik kinerja peserta magang secara real-time sekaligus mengotomasi alur digitalisasi bidang tanah.",
+      "stack_short": "Power BI · Python · Spatial Data",
+      "stack_full": "Power BI · Power Query · Python · Spatial Data Processing",
+      "image_url": "https://lh3.googleusercontent.com/aida/ALJJyrAG4CKhGQLuCdfWACmsC5j5vUy923Hl8BFoyWY0jJVftqLk3KdxT06OD1IuVPTByPi9UzqTqezOzbq32wIzcpSwbCNV9BRT4Esfbn_qpv3wS4GNTchPWw0NwMTMN65nh5kQ7C9N6dlplVnYCTtwe3cYRNzS6XPJZnySD6Kz_2e3Gbs9hErs6GZjB4tqQzpMK-6iZimS_WZJeFIekPTDxbsX6cFMckTlUp2vbuzTzEqdIw5AdKyN5Hrkd1Ea",
+      "sort_order": 2,
+      "published": true
+    },
+    {
+      "slug": "indobert",
+      "category": "ai",
+      "category_label": "AI & NLP · CRISP-DM",
+      "title": "Pipeline Klasifikasi Teks IndoBERT",
+      "summary": "Implementasi model Natural Language Processing berbasis IndoBERT dengan pendekatan terstruktur CRISP-DM dari pra-pemrosesan hingga evaluasi metrik.",
+      "detail": "Implementasi model transformer IndoBERT untuk analisis dan klasifikasi teks berbahasa Indonesia mengikuti siklus penuh CRISP-DM.",
+      "stack_short": "Python · IndoBERT · Pandas",
+      "stack_full": "Python · IndoBERT · Pandas · CRISP-DM",
+      "image_url": "https://lh3.googleusercontent.com/aida/ALJJyrDDIIr7pNPR1jfbbURj74xhhE4NmxaTeYC-GO0R2-Bi74CkXpPJ2jQVl0S01ou-QJLg63hNK8pzuS9xxHaLl2_ADHN0rjO8q3XM0eQRWMuaDDi-rcLzdS9ib2FBCXVfE0S0g8AedeiqUJvpoKbf6G7xFKy4hOPcBisipkYPR-wlaYtc-3kVyxlfpTc9n_E_ENuTnZ7_7Fy5Vmm3-28Talcp1S62bydFV0P4ZBqmO2uQwkYxeDI2",
+      "sort_order": 3,
+      "published": true
+    },
+    {
+      "slug": "glcm",
+      "category": "ai",
+      "category_label": "COMPUTER VISION · STREAMLIT",
+      "title": "Deteksi Tekstur Citra GLCM & SVM",
+      "summary": "Solusi visi komputer yang mengekstraksi fitur tekstur Gray-Level Co-occurrence Matrix (GLCM) dan mengklasifikasikan citra menggunakan Support Vector Machine.",
+      "detail": "Sistem klasifikasi citra berbasis ekstraksi fitur tekstur Gray-Level Co-occurrence Matrix (GLCM) yang dipadukan dengan model Support Vector Machine dan antarmuka Streamlit.",
+      "stack_short": "Python · Scikit-learn · Streamlit",
+      "stack_full": "Python · Scikit-learn · GLCM · SVM · Streamlit",
+      "image_url": null,
+      "sort_order": 4,
+      "published": true
+    }
+  ],
+  "experiences": [
+    {
+      "kind": "work",
+      "period": "NOV 2026 – SEKARANG",
+      "place": "KAB. KUNINGAN",
+      "title": "Tenaga Teknis Survey dan Pemetaan",
+      "organization": "Kementerian ATR / Badan Pertanahan Nasional RI",
+      "description": "Membangun dashboard pemantauan kinerja peserta magang serta mengembangkan alur digitalisasi otomatis bidang tanah untuk mempercepat pengolahan data spasial.",
+      "is_active": true,
+      "sort_order": 1
+    },
+    {
+      "kind": "work",
+      "period": "AGU 2025 – SEP 2025",
+      "place": "BANDUNG",
+      "title": "Front-End Web Developer Intern",
+      "organization": "Badan Riset dan Inovasi Nasional RI (BRIN RI)",
+      "description": "Merancang arsitektur front-end platform pembelajaran Al-Qur'an \"Yusro\" menggunakan Next.js dan Tailwind CSS, kuis audio interaktif, dashboard progres, dan integrasi NextAuth.js.",
+      "is_active": false,
+      "sort_order": 2
+    },
+    {
+      "kind": "education",
+      "period": "SEP 2022 – 2026",
+      "place": "PENDIDIKAN",
+      "title": "S1 Teknik Informatika",
+      "organization": "Universitas Komputer Indonesia (UNIKOM)",
+      "description": "",
+      "is_active": false,
+      "sort_order": 3
+    }
+  ],
+  "certifications": [
+    {
+      "title": "CCNA Cyber Ops",
+      "issuer": "Cisco",
+      "description": "Cisco Certified Network Associate Cyber Ops — operasi keamanan siber dan pemantauan jaringan.",
+      "icon": "security",
+      "sort_order": 1,
+      "published": true
+    },
+    {
+      "title": "Certified Data Analyst",
+      "issuer": "BNSP Indonesia",
+      "description": "Sertifikasi kompetensi nasional untuk pengolahan data, pemodelan analitik, dan pelaporan bisnis.",
+      "icon": "analytics",
+      "sort_order": 2,
+      "published": true
+    },
+    {
+      "title": "TOEFL ITP",
+      "issuer": "ETS / Bahasa Inggris",
+      "description": "Sertifikasi standar internasional untuk kemahiran bahasa Inggris akademik dan teknis.",
+      "icon": "translate",
+      "sort_order": 3,
+      "published": true
+    }
+  ],
+  "skill_groups": [
+    {
+      "title": "AI, Machine Learning & Data",
+      "icon": "neurology",
+      "items": [
+        "Python",
+        "Pandas",
+        "IndoBERT (NLP)",
+        "GLCM & SVM",
+        "Power BI",
+        "Power Query",
+        "Streamlit",
+        "Spatial Data"
+      ],
+      "sort_order": 1
+    },
+    {
+      "title": "Web, Mobile & Otomasi",
+      "icon": "code_blocks",
+      "items": [
+        "Next.js",
+        "React.js",
+        "Tailwind CSS",
+        "NextAuth.js",
+        "Android Dev",
+        "Process Automation",
+        "Database Integration"
+      ],
+      "sort_order": 2
+    }
+  ]
+}
